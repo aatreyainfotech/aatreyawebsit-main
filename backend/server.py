@@ -4,6 +4,7 @@ from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 import os
+import re
 import logging
 import asyncio
 import secrets
@@ -591,6 +592,11 @@ async def upload_file(file: UploadFile = File(...), current=Depends(get_current_
     return {'filename': safe_name, 'url': url, 'size': size}
 
 # ============ CRUD Factory ============
+def _slugify(text: Optional[str]) -> str:
+    s = re.sub(r'[^a-z0-9]+', '-', (text or '').lower()).strip('-')
+    return s or 'item'
+
+
 def make_crud(collection_name: str, model, base_model, path: str, public_filter: Optional[dict] = None):
     coll = TABLES[collection_name]
 
@@ -612,6 +618,11 @@ def make_crud(collection_name: str, model, base_model, path: str, public_filter:
     async def admin_create(payload: base_model, current=Depends(get_current_admin)):
         obj = model(**payload.model_dump())
         doc = obj.model_dump()
+        # Tables with a UNIQUE Slug column (Services/Projects/Products/NewsPosts) only allow
+        # one NULL slug in SQL Server; auto-generate one so a 2nd+ row doesn't 500 on insert.
+        if not doc.get('slug'):
+            base = doc.get('name') or doc.get('title') or path
+            doc['slug'] = f"{_slugify(base)}-{doc['id'][:8]}"
         await coll.insert(doc)
         return doc
 

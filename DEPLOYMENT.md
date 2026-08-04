@@ -52,9 +52,9 @@ bash /home/site/wwwroot/startup.sh
 | `DB_ENCRYPT` | `yes` |
 | `DB_TRUST_CERT` | `yes` |
 | `JWT_SECRET` | *(copy from backend/.env)* |
-| `ADMIN_MOBILE` | `8644297366` |
+| `ADMIN_MOBILE` | `8886613366` |
 | `ADMIN_NAME` | `Aatreya Admin` |
-| `ADMIN_PASSWORD` | `Aatreya@2026` |
+| `ADMIN_PASSWORD` | `Aatreya@1977` |
 | `CORS_ORIGINS` | `https://zealous-sand-053b75500.7.azurestaticapps.net` |
 | `AZURE_STORAGE_CONNECTION_STRING` | *(from Storage Account access keys)* |
 | `AZURE_STORAGE_CONTAINER` | `uploads` |

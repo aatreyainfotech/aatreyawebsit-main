@@ -8,8 +8,8 @@ import requests
 BASE_URL = os.environ["REACT_APP_BACKEND_URL"].rstrip("/")
 API = f"{BASE_URL}/api"
 
-ADMIN_MOBILE = "8644297366"
-ADMIN_PASSWORD = "Aatreya@2026"
+ADMIN_MOBILE = "8886613366"
+ADMIN_PASSWORD = "Aatreya@1977"
 
 
 @pytest.fixture(scope="session")

@@ -1,8 +1,13 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
 import PageHero from "@/components/PageHero";
 import { ECOSYSTEM } from "@/data/content";
 import { Package, CheckCircle2 } from "lucide-react";
 
-const PRODUCTS = [
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+// Shown until the CMS-managed product list loads (or if the request fails).
+const FALLBACK_PRODUCTS = [
   {
     name: "Aatreya Temple ERP",
     tagline: "The operating system for temple administration.",
@@ -35,7 +40,27 @@ const PRODUCTS = [
   },
 ];
 
+function toProductCard(p) {
+  return { name: p.name, tagline: p.tagline || "", bullets: Array.isArray(p.features) ? p.features : [] };
+}
+
 export default function Products() {
+  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+
+  useEffect(() => {
+    let active = true;
+    axios
+      .get(`${API}/public/products`)
+      .then(({ data }) => {
+        if (!active) return;
+        if (Array.isArray(data) && data.length) {
+          setProducts(data.map(toProductCard));
+        }
+      })
+      .catch(() => { /* keep fallback products */ });
+    return () => { active = false; };
+  }, []);
+
   return (
     <div data-testid="page-products">
       <PageHero
@@ -47,7 +72,7 @@ export default function Products() {
 
       <section className="container-x section-y" data-testid="products-grid">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {PRODUCTS.map((p, i) => (
+          {products.map((p, i) => (
             <article
               key={p.name}
               className="glass card-hover p-8 relative"

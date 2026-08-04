@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "../AuthContext";
 import { toast } from "sonner";
-import { LogIn, Loader2, Phone, Lock } from "lucide-react";
+import { LogIn, Loader2, Phone, Lock, Eye, EyeOff } from "lucide-react";
 
 function LoginForm() {
   const { login, user, loading } = useAuth();
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
@@ -85,14 +86,23 @@ function LoginForm() {
               <Lock size={16} className="absolute top-1/2 -translate-y-1/2 left-3 text-[#D4AF37]" />
               <input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
                 required
                 data-testid="admin-login-password"
-                className="w-full bg-[#0A1128] border border-[#D4AF37]/20 focus:border-[#FF9933] pl-10 pr-4 py-3 text-[#F8F9FA] rounded-sm"
+                className="w-full bg-[#0A1128] border border-[#D4AF37]/20 focus:border-[#FF9933] pl-10 pr-10 py-3 text-[#F8F9FA] rounded-sm"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                data-testid="admin-login-password-toggle"
+                className="absolute top-1/2 -translate-y-1/2 right-3 text-[#A0AEC0] hover:text-[#D4AF37]"
+              >
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+              </button>
             </div>
           </div>
 
